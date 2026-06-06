@@ -2,7 +2,16 @@ const prisma = require("../lib/prisma")
 
 const obtenerUsuarios = async (req, res) => {
   try {
-    const usuarios = await prisma.usuario.findMany()
+    const usuarios = await prisma.usuario.findMany({
+      select: {
+        id: true,
+        nombre: true,
+        email: true,
+        edad: true,
+        createdAt: true
+        // password: false — no se incluye
+      }
+    })
     res.json(usuarios)
   } catch (error) {
     res.status(500).json({ error: "Error al obtener usuarios" })

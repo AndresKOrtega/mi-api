@@ -1,5 +1,6 @@
 const express = require("express")
 const router = express.Router()
+const autenticar = require("../middlewares/autenticar")
 const {
   obtenerUsuarios,
   obtenerUsuarioPorId,
@@ -8,7 +9,7 @@ const {
   eliminarUsuario
 } = require("../controllers/usuariosController")
 
-router.get("/", obtenerUsuarios)
+router.get("/", autenticar, obtenerUsuarios)
 router.get("/:id", obtenerUsuarioPorId)
 router.post("/", crearUsuario)
 router.put("/:id", actualizarUsuario)
